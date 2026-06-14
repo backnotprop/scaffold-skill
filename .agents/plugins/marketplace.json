@@ -1,0 +1,20 @@
+{
+  "name": "scaffold-skill",
+  "interface": {
+    "displayName": "Scaffold Skill"
+  },
+  "plugins": [
+    {
+      "name": "scaffold-skill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/backnotprop/scaffold-skill.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Skill Authoring",
+      "description": "Skills for creating, validating, and publishing agent skills.",
+      "skills": [
+        "scaffold-skill"
+      ]
+    }
+  ]
+}

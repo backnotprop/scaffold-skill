@@ -1,0 +1,6 @@
+{
+  "name": "scaffold-skill",
+  "skills": [
+    "./skills/scaffold-skill"
+  ]
+}

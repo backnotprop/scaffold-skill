@@ -1,0 +1,7 @@
+interface:
+  display_name: "Scaffold Skill"
+  short_description: "Write in-repo agent skills"
+  default_prompt: "Use $scaffold-skill to write, update, validate, or optionally package an agent skill in this repo."
+
+policy:
+  allow_implicit_invocation: true

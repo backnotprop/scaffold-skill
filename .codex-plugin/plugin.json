@@ -1,0 +1,31 @@
+{
+  "name": "scaffold-skill",
+  "version": "0.1.0",
+  "description": "Write, validate, and optionally package Agent Skills inside repositories.",
+  "author": {
+    "name": "backnotprop"
+  },
+  "homepage": "https://github.com/backnotprop/scaffold-skill",
+  "repository": "https://github.com/backnotprop/scaffold-skill",
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "scaffold",
+    "claude",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Scaffold Skill",
+    "shortDescription": "Write in-repo agent skills",
+    "longDescription": "Knowledge skill for writing, validating, and optionally packaging Agent Skills inside existing or new repositories.",
+    "developerName": "backnotprop",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $scaffold-skill to write or validate an agent skill in this repo."
+    ]
+  }
+}
