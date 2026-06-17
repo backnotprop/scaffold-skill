@@ -97,7 +97,8 @@ python3 scripts/validate_skill_repo.py <repo> --targets vercel,claude,codex --st
 
 ### Target smoke tests
 
-- Vercel discovery: `npx skills add <repo> --list`.
+- Vercel discovery and install: `npx skills add <repo> --list` then `npx skills add <repo> -y` (or local path). `add` is the documented install command; `install` is a CLI alias for `add`.
+- Publishable repos: `README.md` has `## Install` with `npx skills add owner/repo` as the first command.
 - Codex plugin validation: use `${CODEX_HOME:-$HOME/.codex}/skills/.system/plugin-creator/scripts/validate_plugin.py` when present.
 - Claude plugin: confirm `.claude-plugin/plugin.json` paths resolve and marketplace install docs match manifest names.
 
@@ -118,6 +119,7 @@ For high-value skills, create `evals/evals.json` with realistic prompts, expecte
 - Hidden requirements buried only in a reference file.
 - Scripts that block for input.
 - Placeholder plugin manifests.
+- Publishable skill repo with no `README.md` install path or a README that omits `npx skills add`.
 - README-only “skills” with no `SKILL.md`.
 - Broad skills that would trigger on almost every engineering task.
 - Narrow skills with no realistic trigger path.

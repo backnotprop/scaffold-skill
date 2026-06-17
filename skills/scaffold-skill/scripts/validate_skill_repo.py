@@ -466,9 +466,63 @@ def validate_openai_yaml(path: Path, skill_name: Any, reporter: Reporter) -> Non
                 reporter.error(f"{path}: dependencies.tools must be a list")
 
 
+def is_publishable_skill_repo(repo: Path) -> bool:
+    """True when validating a repo root meant for distribution, not a single skill directory."""
+    if (repo / "SKILL.md").exists():
+        return False
+    if (repo / "skills.sh.json").exists():
+        return True
+    if (repo / "skills").is_dir():
+        return True
+    if (repo / ".claude-plugin" / "plugin.json").exists():
+        return True
+    if (repo / ".codex-plugin" / "plugin.json").exists():
+        return True
+    return False
+
+
+def extract_install_section(text: str) -> str | None:
+    match = re.search(r"^## Install\s*$([\s\S]*?)(?=^## |\Z)", text, re.MULTILINE)
+    if match:
+        return match.group(1)
+    match = re.search(r"^# Install\s*$([\s\S]*?)(?=^# |\Z)", text, re.MULTILINE)
+    if match:
+        return match.group(1)
+    return None
+
+
+def validate_readme_install(repo: Path, skill_names: set[str], reporter: Reporter) -> None:
+    if not is_publishable_skill_repo(repo):
+        return
+    readme = repo / "README.md"
+    if not readme.exists():
+        reporter.error("Vercel target: README.md is required with an ## Install section")
+        return
+    text = readme.read_text(encoding="utf-8", errors="replace")
+    install_section = extract_install_section(text)
+    if install_section is None:
+        reporter.error("README.md: missing ## Install section")
+        return
+    first_add_line: str | None = None
+    for line in install_section.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("npx skills add"):
+            first_add_line = stripped
+            break
+    if first_add_line is None:
+        reporter.error("README.md ## Install: missing npx skills add command")
+        return
+    if len(skill_names) == 1 and "--skill" in first_add_line:
+        reporter.error(
+            "README.md ## Install: single-skill repo should lead with bare "
+            "npx skills add owner/repo (no --skill flag)"
+        )
+
+
 def validate_vercel(repo: Path, skill_names: set[str], reporter: Reporter) -> None:
     if not skill_names:
         reporter.error("Vercel target: no skills found")
+    validate_readme_install(repo, skill_names, reporter)
     grouping = repo / "skills.sh.json"
     if grouping.exists():
         payload = read_json(grouping, reporter)

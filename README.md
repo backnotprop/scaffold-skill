@@ -11,39 +11,47 @@ for:
 - Claude Code plugins
 - Codex plugins
 
-## Install / use locally
-
-List with the Vercel skills CLI:
+## Install
 
 ```bash
-npx skills add ./scaffold-skill --list
+npx skills add backnotprop/scaffold-skill
 ```
 
-Install from this local checkout:
+List available skills first:
 
 ```bash
-npx skills add ./scaffold-skill --skill scaffold-skill
+npx skills add backnotprop/scaffold-skill --list
 ```
 
-As a local Claude Code plugin marketplace:
+Install globally:
+
+```bash
+npx skills add backnotprop/scaffold-skill -g -y
+```
+
+Install from a local checkout:
+
+```bash
+npx skills add ./scaffold-skill -y
+```
+
+`npx skills add` is the documented install command. The CLI also accepts `install` as an alias for `add`. `experimental_install` only restores from `skills-lock.json`.
+
+### As a Claude Code plugin
+
+```text
+/plugin marketplace add backnotprop/scaffold-skill
+/plugin install scaffold-skill@scaffold-skill
+```
+
+Local checkout:
 
 ```text
 /plugin marketplace add <absolute-path-to-this-repo>
 /plugin install scaffold-skill@scaffold-skill
 ```
 
-As a local Codex plugin marketplace, use the existing `.agents/plugins/marketplace.json` as the starting point for local development.
-
-Install from GitHub:
-
-```bash
-npx skills add backnotprop/scaffold-skill --skill scaffold-skill
-```
-
-```text
-/plugin marketplace add backnotprop/scaffold-skill
-/plugin install scaffold-skill@scaffold-skill
-```
+### As a Codex plugin
 
 ```bash
 codex plugin marketplace add backnotprop/scaffold-skill

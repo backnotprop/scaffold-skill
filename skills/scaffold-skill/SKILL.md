@@ -57,13 +57,16 @@ python3 <skill-root>/scripts/validate_skill_repo.py <repo-root> --targets codex 
 
 Never run `--targets vercel,claude,codex` for in-repo-only work unless all those manifests exist; the validator correctly exits 1 when requested target manifests are missing.
 
-If Vercel packaging was added and the CLI is available, smoke-test discovery:
+If Vercel packaging was added and the CLI is available, smoke-test discovery and install:
 
 ```bash
 npx skills add <repo-root> --list
+npx skills add <repo-root> -y
 ```
 
-6. **Report what happened.** List files created, existing files skipped, validation run or skipped, and any remaining manual steps. Include install commands only for packaging surfaces that were created and verified.
+`npx skills add` is the documented install command. The CLI also accepts `install` as an alias for `add`. `experimental_install` only restores from `skills-lock.json`.
+
+6. **Report what happened.** List files created, existing files skipped, validation run or skipped, and any remaining manual steps. For publishable repos, include the copy-paste install block from `README.md` (see `references/distribution-targets.md`).
 
 ## Defaults that prevent common mistakes
 
@@ -73,6 +76,7 @@ npx skills add <repo-root> --list
 - Keep `SKILL.md` lean and procedural. If the file approaches 500 lines or mixes unrelated variants, split details into `references/` and say exactly when to read each reference.
 - Include `--help`, noninteractive flags, structured stdout, useful stderr, and idempotent/dry-run behavior in bundled scripts.
 - Create packaging metadata from the actual skill, not from placeholders. Plugin manifests must not contain `[TODO: ...]` values.
+- Publishable skill repos must ship a root `README.md` with an `## Install` section whose first command is `npx skills add owner/repo` (no `--skill` flag when the repo has one skill). Verify against `vercel/skills` when local source is available.
 
 ## Completion checklist
 
@@ -86,3 +90,4 @@ Before final response, confirm:
 - [ ] `.claude-plugin/plugin.json` skill paths resolve if created.
 - [ ] `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` are internally consistent if created.
 - [ ] Validation commands have run, or any skipped validation is explicitly explained.
+- [ ] Publishable repos have `README.md` with `## Install` and a working `npx skills add owner/repo` one-liner (smoke-tested with `--list` or `-y` when the CLI is available).

@@ -2,13 +2,46 @@
 
 Use this when making a skill installable through `npx skills`, Claude Code plugins, or Codex plugins.
 
+For platform behavior (commands, flags, agents, lock files, source formats), read the Vercel `skills` CLI source when available — especially `vercel/skills/README.md` and `vercel/skills/src/cli.ts`. In this workspace that checkout is typically `../vercel/skills` relative to sibling OSS repos.
+
 ## Vercel `skills` CLI and skills.sh
+
+**`npx skills add` is the documented install command.** The CLI also accepts `install` as an alias for `add`. `experimental_install` only restores from `skills-lock.json`.
 
 Minimum source shape:
 
 ```text
 skills/<skill-name>/SKILL.md
 ```
+
+Every publishable skill repo needs a root `README.md` with an `## Install` section. Lead with the one-liner users can copy:
+
+```markdown
+## Install
+
+\`\`\`bash
+npx skills add owner/repo
+\`\`\`
+
+List available skills first:
+
+\`\`\`bash
+npx skills add owner/repo --list
+\`\`\`
+
+Install a specific skill (multi-skill repos only):
+
+\`\`\`bash
+npx skills add owner/repo --skill my-skill
+\`\`\`
+```
+
+Rules:
+
+- Single-skill repos: `npx skills add owner/repo` is enough. Do not require `--skill` unless the repo ships multiple skills.
+- Multi-skill repos: keep the one-liner for the default/all-skills install, then show `--list` and `--skill` examples.
+- Replace `owner/repo` with the real GitHub slug from the repo's remote or marketplace manifest.
+- Smoke-test before shipping: `npx skills add <repo> --list` and `npx skills add <repo> -y` (or a local path checkout).
 
 Optional skills.sh grouping file:
 
@@ -29,10 +62,14 @@ Optional skills.sh grouping file:
 Useful commands:
 
 ```bash
-npx skills add owner/repo --list
+npx skills add owner/repo              # install (primary command)
+npx skills add owner/repo --list       # discover without installing
 npx skills add owner/repo --skill my-skill
-npx skills add owner/repo --skill my-skill -g -a codex -a claude-code -y
-npx skills use owner/repo@my-skill
+npx skills add owner/repo -g -y        # global, non-interactive
+npx skills use owner/repo@my-skill     # one-off use without installing
+npx skills list                        # list installed skills
+npx skills update                      # update installed skills
+npx skills remove my-skill             # uninstall
 ```
 
 Local smoke test while authoring:

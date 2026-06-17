@@ -29,7 +29,7 @@ Patterns worth copying:
 - Each skill includes `agents/openai.yaml` for Codex/OpenAI UI metadata.
 - Repo includes both Claude and Codex plugin manifests.
 - Repo includes `skills.sh.json` groupings.
-- README includes install commands for `npx skills`, Claude plugin, and Codex plugin.
+- README leads with `## Install` and `npx skills add owner/repo` as the first copy-paste command.
 - References are bundled inside each skill so generated artifacts can be produced without external browsing.
 
 Caveat verified by validation: `effective-html` uses `disable-model-invocation: true` in `SKILL.md`. That is useful in its local/client context but strict Agent Skills validation and the local Codex plugin validator reject it. For new portable repos, prefer Codex `agents/openai.yaml` policy fields rather than non-portable frontmatter.

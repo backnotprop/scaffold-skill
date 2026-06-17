@@ -46,6 +46,7 @@ source. Create only resource directories that have real content.
 
 3. Full plugin layout for publishing only:
 ```text
+README.md                 # ## Install with npx skills add owner/repo
 skills/<skill-name>/SKILL.md
 skills.sh.json
 .claude-plugin/plugin.json
@@ -71,7 +72,7 @@ Add `agents/openai.yaml` only when Codex/OpenAI-specific behavior is requested.
 
 ## DO NOT TOUCH
 Do not edit these unless the user explicitly asks or packaging work requires it:
-- Root `README.md`.
+- Root `README.md` — except to add or update an `## Install` section when creating or completing publishable packaging.
 - Existing `skills.sh.json`.
 - Existing `.claude-plugin/`, `.codex-plugin/`, or `.agents/plugins/` manifests.
 - Package manager lock files.
@@ -79,7 +80,30 @@ Do not edit these unless the user explicitly asks or packaging work requires it:
 - Existing user docs, examples, outputs, or config files.
 
 If packaging is requested, update only the manifests for the requested surfaces and
-validate those surfaces specifically.
+validate those surfaces specifically. Always add or verify `README.md` `## Install`
+with `npx skills add owner/repo` as the first command. See `references/distribution-targets.md`.
+
+## README install template (publishable repos)
+
+```markdown
+## Install
+
+\`\`\`bash
+npx skills add owner/repo
+\`\`\`
+
+List available skills first:
+
+\`\`\`bash
+npx skills add owner/repo --list
+\`\`\`
+
+Install a specific skill (multi-skill repos only):
+
+\`\`\`bash
+npx skills add owner/repo --skill <skill-name>
+\`\`\`
+```
 
 ## SKILL.md template
 ```markdown

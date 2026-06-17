@@ -106,9 +106,9 @@ Create only the files needed for the requested surface:
 | Target | Create |
 | --- | --- |
 | Portable skill only | `skills/<skill>/SKILL.md` plus needed resources |
-| Vercel / `npx skills` | portable skill(s), `README.md`, optional `skills.sh.json` |
-| Claude plugin | portable skill(s), `.claude-plugin/plugin.json`, optional `.claude-plugin/marketplace.json` |
-| Codex plugin | portable skill(s), `agents/openai.yaml`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` |
+| Vercel / `npx skills` | portable skill(s), `README.md` with `## Install` and `npx skills add owner/repo`, optional `skills.sh.json` |
+| Claude plugin | portable skill(s), `.claude-plugin/plugin.json`, optional `.claude-plugin/marketplace.json`, `README.md` install section when publishing |
+| Codex plugin | portable skill(s), `agents/openai.yaml`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `README.md` install section when publishing |
 | Full publishable repo | all of the above |
 
 ## Collision and portability rules

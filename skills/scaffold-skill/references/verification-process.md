@@ -75,7 +75,8 @@ Confirm:
 - Plugin manifest discovery rules.
 - Project vs global install behavior.
 - Canonical `.agents/skills` behavior.
-- `skills init`, `add`, `use`, `list`, `update`, and `remove` commands.
+- `skills init`, `add` (install), `use`, `list`, `update`, and `remove` commands.
+- Publishable repos document `npx skills add owner/repo` in README `## Install`.
 
 ### Codex plugin behavior
 
