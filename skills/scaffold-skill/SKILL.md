@@ -9,6 +9,15 @@ Use this skill to write production-quality Agent Skills in the repository the us
 
 Hard rule: **This skill does not run a generator.**
 
+## Existing skill content is read-only
+
+If the user already wrote the skill (an existing `SKILL.md`, references, scripts, or assets) and asked only for scaffolding, packaging, or validation, treat that content as final. Scaffold around it.
+
+- Do not rewrite, reword, "improve", or trim the user's `description`, frontmatter, or body — not even small edits.
+- Auditing is welcome: review the content, and report concerns or suggestions in the final response.
+- Only change existing skill content after the user explicitly approves a specific proposed change in this conversation. "Scaffold this" is not approval to edit.
+- If validation fails because of user-written content, report the failure and the suggested fix; do not apply it unasked.
+
 ## Source verification is for maintaining this skill
 
 `<skill-root>/scripts/verify_reference_facts.py` is for maintaining scaffold-skill itself against local `agentskills` and Vercel `skills` checkouts. It is not part of the normal workflow for scaffolding skills in user repos.
@@ -86,6 +95,7 @@ Before final response, confirm:
 - [ ] Every description says what the skill does and when to use it.
 - [ ] Referenced `scripts/`, `references/`, `assets/`, and `agents/openai.yaml` paths exist.
 - [ ] No existing files were overwritten unless the user explicitly asked.
+- [ ] User-written skill content is byte-identical unless the user approved a specific edit; audit findings were reported instead of applied.
 - [ ] `skills.sh.json` references real skill names if created.
 - [ ] `.claude-plugin/plugin.json` skill paths resolve if created.
 - [ ] `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` are internally consistent if created.

@@ -78,6 +78,10 @@ Do not edit these unless the user explicitly asks or packaging work requires it:
 - Package manager lock files.
 - Existing skills unrelated to the requested skill.
 - Existing user docs, examples, outputs, or config files.
+- The requested skill's own pre-written content. A scaffolding, packaging, or
+  validation request is not permission to rewrite a `SKILL.md`, description, or
+  resource the user already wrote. Audit and suggest; edit only after the user
+  approves a specific change.
 
 If packaging is requested, update only the manifests for the requested surfaces and
 validate those surfaces specifically. Always add or verify `README.md` `## Install`
